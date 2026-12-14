@@ -27,10 +27,8 @@ public class Transaction {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    public Transaction(UUID id, TransactionType type, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public Transaction(UUID id, TransactionType type) {
         this.id = id;
         this.type = type;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
     }
 }

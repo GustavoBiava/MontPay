@@ -52,7 +52,7 @@ public class User {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    public User(UUID id, String name, String surname, String username, UserType type, String cpf, String email, String password, String phoneNumber, LocalDate birthdayDate, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public User(UUID id, String name, String surname, String username, UserType type, String cpf, String email, String password, String phoneNumber, LocalDate birthdayDate) {
         this.id = id;
         this.name = name;
         this.surname = surname;
@@ -63,8 +63,6 @@ public class User {
         this.password = password;
         this.phoneNumber = phoneNumber;
         this.birthdayDate = birthdayDate;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
     }
 
 

@@ -31,11 +31,9 @@ public class Activity {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    public Activity(UUID id, Integer valueInCents, ActivityType type, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public Activity(UUID id, Integer valueInCents, ActivityType type) {
         this.id = id;
         this.valueInCents = valueInCents;
         this.type = type;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
     }
 }
