@@ -16,7 +16,6 @@ public class Transaction {
     private UUID id;
 
     @Enumerated(EnumType.STRING)
-
     @Column(nullable = false)
     private TransactionType type;
 
