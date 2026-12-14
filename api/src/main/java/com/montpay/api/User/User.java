@@ -47,6 +47,9 @@ public class User {
     @Column(name = "birthday_date", nullable = false)
     private LocalDate birthdayDate;
 
+    @Column(name = "is_active", nullable = false)
+    private Boolean isActive;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
