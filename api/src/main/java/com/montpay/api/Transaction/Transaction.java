@@ -34,6 +34,9 @@ public class Transaction {
     @OneToMany(mappedBy = "transaction")
     private List<Activity> activities = new ArrayList<>();
 
+    public Transaction() {
+    }
+
     public Transaction(UUID id, TransactionType type) {
         this.id = id;
         this.type = type;

@@ -58,6 +58,9 @@ public class User {
     @OneToMany(mappedBy = "user")
     private List<Activity> activities = new ArrayList<>();
 
+    public User() {
+    }
+
     public User(UUID id, String name, String surname, String username, UserType type, String cpf, String email, String password, String phoneNumber, LocalDate birthdayDate) {
         this.id = id;
         this.name = name;

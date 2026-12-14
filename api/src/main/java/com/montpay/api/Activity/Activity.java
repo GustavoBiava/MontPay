@@ -40,6 +40,9 @@ public class Activity {
     @JoinColumn(name = "transaction_id")
     private Transaction transaction;
 
+    public Activity() {
+    }
+
     public Activity(UUID id, Integer valueInCents, ActivityType type) {
         this.id = id;
         this.valueInCents = valueInCents;
