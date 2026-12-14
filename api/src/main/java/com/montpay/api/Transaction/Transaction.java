@@ -1,10 +1,14 @@
 package com.montpay.api.Transaction;
 
+import com.montpay.api.Activity.Activity;
+import com.montpay.api.User.User;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -26,6 +30,9 @@ public class Transaction {
     @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    @OneToMany(mappedBy = "transaction")
+    private List<Activity> activities = new ArrayList<>();
 
     public Transaction(UUID id, TransactionType type) {
         this.id = id;

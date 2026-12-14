@@ -1,6 +1,7 @@
 package com.montpay.api.Activity;
 
 import com.montpay.api.Transaction.Transaction;
+import com.montpay.api.User.User;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -30,6 +31,14 @@ public class Activity {
     @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name = "transaction_id")
+    private Transaction transaction;
 
     public Activity(UUID id, Integer valueInCents, ActivityType type) {
         this.id = id;

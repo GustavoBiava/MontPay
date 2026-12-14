@@ -1,11 +1,14 @@
 package com.montpay.api.User;
 
+import com.montpay.api.Activity.Activity;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -51,6 +54,9 @@ public class User {
     @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    @OneToMany(mappedBy = "user")
+    private List<Activity> activities = new ArrayList<>();
 
     public User(UUID id, String name, String surname, String username, UserType type, String cpf, String email, String password, String phoneNumber, LocalDate birthdayDate) {
         this.id = id;
