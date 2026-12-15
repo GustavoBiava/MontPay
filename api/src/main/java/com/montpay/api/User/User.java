@@ -22,17 +22,17 @@ public class User {
     @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 150)
     private String surname;
 
-    @Column(nullable = false, length = 50, unique = true)
+    @Column(nullable = false, length = 55, unique = true)
     private String username;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private UserType type;
 
-    @Column(name = "cpf_hash", nullable = false, length = 11, unique = true)
+    @Column(name = "cpf", nullable = false, length = 11, unique = true)
     private String cpf;
 
     @Column(nullable = false, unique = true)
