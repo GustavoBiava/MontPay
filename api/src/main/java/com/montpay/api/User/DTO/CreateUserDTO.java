@@ -1,9 +1,6 @@
 package com.montpay.api.User.DTO;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Past;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.br.CPF;
 
 import java.time.LocalDate;
@@ -37,7 +34,7 @@ public record CreateUserDTO(
         @Size(min = 11)
         String phoneNumber,
 
-        @NotBlank(message = "Birthday Date cannot be null or empty.")
+        @NotNull(message = "Birthday Date cannot be null or empty.")
         @Past(message = "Birthday Date must be in the past.")
         LocalDate birthdayDate
 ) {
