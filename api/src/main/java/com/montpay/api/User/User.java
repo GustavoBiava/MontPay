@@ -1,6 +1,7 @@
 package com.montpay.api.User;
 
 import com.montpay.api.Activity.Activity;
+import com.montpay.api.User.Enums.UserType;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;

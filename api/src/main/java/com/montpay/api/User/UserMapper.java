@@ -2,9 +2,8 @@ package com.montpay.api.User;
 
 import com.montpay.api.User.DTO.CreateUserDTO;
 import com.montpay.api.User.DTO.UserResponseDTO;
+import com.montpay.api.User.Enums.UserType;
 import org.springframework.stereotype.Component;
-
-import java.util.UUID;
 
 @Component
 public class UserMapper {

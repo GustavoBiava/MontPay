@@ -1,4 +1,4 @@
-package com.montpay.api.User;
+package com.montpay.api.User.Enums;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
