@@ -1,6 +1,7 @@
 package com.montpay.api.User;
 
 import com.montpay.api.User.DTO.CreateUserDTO;
+import com.montpay.api.User.DTO.UserResponseDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -33,7 +34,7 @@ public class UserController {
                     description = "User created successfully",
                     content = @Content(
                             mediaType = "application/json",
-                            schema = @Schema(implementation = User.class)
+                            schema = @Schema(implementation = UserResponseDTO.class)
                     )
             )
     })
@@ -47,9 +48,9 @@ public class UserController {
             )
             @Valid @RequestBody CreateUserDTO createUserDTO
     ) {
-        var user = userService.insert(createUserDTO);
+        var userResponseDTO = userService.insert(createUserDTO);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(user);
+        return ResponseEntity.status(HttpStatus.CREATED).body(userResponseDTO);
     }
 
     public UserController(UserService userService) {

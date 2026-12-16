@@ -1,6 +1,8 @@
 package com.montpay.api.User;
 
 import com.montpay.api.User.DTO.CreateUserDTO;
+import com.montpay.api.User.DTO.UserResponseDTO;
+import com.montpay.api.User.Exceptions.UniqueKeyAlreadyExistsException;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,9 +16,25 @@ public class UserService {
         this.userMapper = userMapper;
     }
 
-    public User insert(CreateUserDTO createUserDTO) {
+    public UserResponseDTO insert(CreateUserDTO createUserDTO) {
         var user = userMapper.toEntity(createUserDTO);
 
-        return userRepository.save(user);
+        userRepository.findByCpf(user.getCpf())
+                .ifPresent(existingUser -> {
+                    throw new UniqueKeyAlreadyExistsException("CPF already registered.");
+                });
+
+        userRepository.findByEmail(user.getEmail())
+                .ifPresent((existingUser) -> {
+                    throw new UniqueKeyAlreadyExistsException("Email already registered.");
+                });
+
+        userRepository.findByUsername(user.getUsername())
+                .ifPresent((existingUser) -> {
+                    throw new UniqueKeyAlreadyExistsException("Username already registered.");
+                });
+
+        var newUser = userRepository.save(user);
+        return userMapper.toResponseDTO(newUser);
     }
 }
