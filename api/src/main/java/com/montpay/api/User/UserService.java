@@ -1,6 +1,7 @@
 package com.montpay.api.User;
 
 import com.montpay.api.User.DTO.CreateUserDTO;
+import com.montpay.api.User.DTO.UserResponseDTO;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,9 +15,10 @@ public class UserService {
         this.userMapper = userMapper;
     }
 
-    public User insert(CreateUserDTO createUserDTO) {
+    public UserResponseDTO insert(CreateUserDTO createUserDTO) {
         var user = userMapper.toEntity(createUserDTO);
+        var newUser = userRepository.save(user);
 
-        return userRepository.save(user);
+        return userMapper.toResponseDTO(newUser);
     }
 }
