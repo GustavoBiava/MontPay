@@ -3,6 +3,8 @@ package com.montpay.api.User;
 import com.montpay.api.User.DTO.CreateUserDTO;
 import com.montpay.api.User.DTO.UserResponseDTO;
 import com.montpay.api.User.Exceptions.UniqueKeyAlreadyExistsException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -36,5 +38,11 @@ public class UserService {
 
         var newUser = userRepository.save(user);
         return userMapper.toResponseDTO(newUser);
+    }
+
+    public Page<UserResponseDTO> findAll(Pageable pageable) {
+        Page<User> users = userRepository.findAll(pageable);
+
+        return users.map(userMapper::toResponseDTO);
     }
 }
