@@ -20,13 +20,19 @@ public class UserService {
         var user = userMapper.toEntity(createUserDTO);
 
         userRepository.findByCpf(user.getCpf())
-                .orElseThrow(() -> new UniqueKeyAlreadyExistsException("CPF already registered."));
+                .ifPresent(existingUser -> {
+                    throw new UniqueKeyAlreadyExistsException("CPF already registered.");
+                });
 
         userRepository.findByEmail(user.getEmail())
-                .orElseThrow(() -> new UniqueKeyAlreadyExistsException("Email already registered."));
+                .ifPresent((existingUser) -> {
+                    throw new UniqueKeyAlreadyExistsException("Email already registered.");
+                });
 
         userRepository.findByUsername(user.getUsername())
-                .orElseThrow(() -> new UniqueKeyAlreadyExistsException("Username already registered."));
+                .ifPresent((existingUser) -> {
+                    throw new UniqueKeyAlreadyExistsException("Username already registered.");
+                });
 
         var newUser = userRepository.save(user);
         return userMapper.toResponseDTO(newUser);

@@ -41,7 +41,7 @@ public record CreateUserDTO(
         )
         @NotBlank(message = "CPF cannot be null or empty.")
         @CPF(message = "CPF must be valid.")
-        @Size(min = 11)
+        @Size(min = 11, max = 11)
         String cpf,
 
         @Schema(
@@ -67,7 +67,7 @@ public record CreateUserDTO(
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
         @NotBlank(message = "Phone Number cannot be null or empty.")
-        @Size(min = 11)
+        @Size(min = 11, max = 11)
         String phoneNumber,
 
         @Schema(
