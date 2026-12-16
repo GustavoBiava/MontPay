@@ -5,6 +5,8 @@ import com.montpay.api.User.DTO.UserResponseDTO;
 import com.montpay.api.User.Enums.UserType;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 public class UserMapper {
 
@@ -41,5 +43,4 @@ public class UserMapper {
                 user.getUpdatedAt()
         );
     }
-
 }
