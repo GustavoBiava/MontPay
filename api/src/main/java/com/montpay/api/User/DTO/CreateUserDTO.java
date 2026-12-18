@@ -13,7 +13,7 @@ public record CreateUserDTO(
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
         @NotBlank(message = "Name cannot be null or empty.")
-        @Size(min = 2, max = 100)
+        @Size(min = 2, max = 100, message = "Name invalid size. (Min: 2, Max: 100)")
         String name,
 
         @Schema(
@@ -22,7 +22,7 @@ public record CreateUserDTO(
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
         @NotBlank(message = "Surname cannot be null or empty.")
-        @Size(min = 2, max = 150)
+        @Size(min = 2, max = 150, message = "Surname invalid size. (Min: 2, Max: 150)")
         String surname,
 
         @Schema(
@@ -30,7 +30,7 @@ public record CreateUserDTO(
                 example = "GustavoBiava",
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
-        @Size(min = 2, max = 55)
+        @Size(min = 2, max = 55, message = "Username invalid size. (Min: 2, Max: 55)")
         @NotBlank(message = "Username cannot be null or empty.")
         String username,
 
@@ -41,7 +41,7 @@ public record CreateUserDTO(
         )
         @NotBlank(message = "CPF cannot be null or empty.")
         @CPF(message = "CPF must be valid.")
-        @Size(min = 11, max = 11)
+        @Size(min = 11, max = 11, message = "Cpf invalid size. (Min: 11, Max: 11)")
         String cpf,
 
         @Schema(
@@ -67,7 +67,7 @@ public record CreateUserDTO(
                 requiredMode = Schema.RequiredMode.REQUIRED
         )
         @NotBlank(message = "Phone Number cannot be null or empty.")
-        @Size(min = 11, max = 11)
+        @Size(min = 11, max = 11, message = "Phone Number invalid size. (Min: 11, Max: 11)")
         String phoneNumber,
 
         @Schema(
