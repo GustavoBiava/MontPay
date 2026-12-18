@@ -3,6 +3,7 @@ package com.montpay.api.User;
 import com.montpay.api.Exception.DTO.ErrorResponseDTO;
 import com.montpay.api.Exception.DTO.ValidationErrorDTO;
 import com.montpay.api.User.DTO.CreateUserDTO;
+import com.montpay.api.User.DTO.UserFilterDTO;
 import com.montpay.api.User.DTO.UserResponseDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -79,11 +80,19 @@ public class UserController {
     }
 
     @GetMapping
+    @Operation(
+            summary = "List all users",
+            description = "Route that show all users (support filters and pagination)"
+    )
     public ResponseEntity<Page<UserResponseDTO>> findAll(
+            @ParameterObject
+            @ModelAttribute
+            UserFilterDTO userFilterDTO,
+
             @ParameterObject
             @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC)
             Pageable pageable
     ) {
-        return ResponseEntity.ok(userService.findAll(pageable));
+        return ResponseEntity.ok(userService.findAll(userFilterDTO, pageable));
     }
 }
